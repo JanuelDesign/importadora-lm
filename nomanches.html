@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>No Manches — Branding & Empaques | Sprint 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Rubik:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --negro: #131311;
+            --amarillo: #FDCA01;
+            --gris: #888888;
+            --blanco: #ffffff;
+            --amarillo-claro: #FFE566;
+            --gris-oscuro: #2a2a28;
+            --gris-claro: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            color: var(--negro);
+            background: var(--blanco);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(19, 19, 17, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+
+        .logo {
+            font-family: 'Rubik', sans-serif;
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--amarillo);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: var(--blanco);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--amarillo);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--amarillo);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 0.6rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
+            border: 2px solid var(--amarillo);
+        }
+
+        .nav-cta:hover {
+            background: transparent;
+            color: var(--amarillo);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            background: var(--negro);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: 
+                radial-gradient(circle at 20% 50%, var(--amarillo) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, var(--amarillo) 1px, transparent 1px),
+                radial-gradient(circle at 40% 20%, var(--amarillo) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 80px 80px;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(253, 202, 1, 0.15);
+            border: 1px solid var(--amarillo);
+            color: var(--amarillo);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            color: var(--blanco);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero h1 .highlight {
+            color: var(--amarillo);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--amarillo);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--gris);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease 0.6s both;
+        }
+
+        .btn-primary {
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid var(--amarillo);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--amarillo);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(253, 202, 1, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--blanco);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            border: 2px solid rgba(255,255,255,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--amarillo);
+            color: var(--amarillo);
+            transform: translateY(-3px);
+        }
+
+        .hero-scroll {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--gris);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        .hero-scroll i {
+            display: block;
+            text-align: center;
+            margin-top: 0.5rem;
+            font-size: 1.2rem;
+            color: var(--amarillo);
+        }
+
+        /* ===== SECTIONS GENERAL ===== */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--amarillo);
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--negro);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--gris);
+            font-size: 1.1rem;
+        }
+
+        /* ===== OVERVIEW ===== */
+        .overview {
+            background: var(--blanco);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .stat-card {
+            background: var(--gris-claro);
+            padding: 2.5rem 2rem;
+            border-radius: 16px;
+            text-align: center;
+            border-left: 4px solid var(--amarillo);
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-family: 'Rubik', sans-serif;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--amarillo);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--gris);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* ===== CONCEPTS ===== */
+        .concepts {
+            background: var(--negro);
+            position: relative;
+        }
+
+        .concepts .section-title {
+            color: var(--blanco);
+        }
+
+        .concepts .section-desc {
+            color: var(--gris);
+        }
+
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .concept-card {
+            background: var(--gris-oscuro);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--amarillo);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .concept-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .concept-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border-color: rgba(253, 202, 1, 0.2);
+        }
+
+        .concept-badge {
+            display: inline-block;
+            background: rgba(253, 202, 1, 0.1);
+            color: var(--amarillo);
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .concept-card h3 {
+            color: var(--blanco);
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .concept-card p {
+            color: var(--gris);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .concept-meta {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .concept-meta span {
+            color: var(--gris);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .concept-meta i {
+            color: var(--amarillo);
+        }
+
+        /* ===== TIMELINE ===== */
+        .timeline {
+            background: var(--blanco);
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, var(--amarillo), var(--gris));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--amarillo);
+            border: 4px solid var(--blanco);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            box-shadow: 0 0 0 4px var(--amarillo);
+        }
+
+        .timeline-content {
+            background: var(--gris-claro);
+            padding: 1.8rem;
+            border-radius: 16px;
+            max-width: 420px;
+            margin: 0 2rem;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border: 10px solid transparent;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -20px;
+            border-left-color: var(--gris-claro);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -20px;
+            border-right-color: var(--gris-claro);
+        }
+
+        .timeline-week {
+            display: inline-block;
+            background: var(--amarillo);
+            color: var(--negro);
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .timeline-content .days {
+            color: var(--gris);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* ===== DELIVERABLES ===== */
+        .deliverables {
+            background: var(--negro);
+        }
+
+        .deliverables .section-title {
+            color: var(--blanco);
+        }
+
+        .deliverables .section-desc {
+            color: var(--gris);
+        }
+
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .deliverable-card {
+            background: var(--gris-oscuro);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s;
+        }
+
+        .deliverable-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .deliverable-icon {
+            height: 120px;
+            background: linear-gradient(135deg, rgba(253,202,1,0.1), rgba(253,202,1,0.02));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--amarillo);
+        }
+
+        .deliverable-body {
+            padding: 2rem;
+        }
+
+        .deliverable-body h3 {
+            color: var(--blanco);
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .deliverable-body p {
+            color: var(--gris);
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .deliverable-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tag {
+            background: rgba(253, 202, 1, 0.1);
+            color: var(--amarillo);
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        /* ===== STRUCTURE ===== */
+        .structure {
+            background: var(--blanco);
+        }
+
+        .structure-tree {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--gris-claro);
+            border-radius: 20px;
+            padding: 3rem;
+            border-left: 5px solid var(--amarillo);
+        }
+
+        .folder {
+            font-family: 'DM Sans', monospace;
+            font-size: 0.9rem;
+            line-height: 2.2;
+        }
+
+        .folder-root {
+            color: var(--negro);
+            font-weight: 700;
+            font-size: 1rem;
+        }
+
+        .folder-branch {
+            padding-left: 2rem;
+            color: var(--gris);
+        }
+
+        .folder-leaf {
+            padding-left: 4rem;
+            color: var(--gris);
+            font-size: 0.85rem;
+        }
+
+        .folder i {
+            color: var(--amarillo);
+            margin-right: 0.5rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--negro) 0%, var(--gris-oscuro) 100%);
+            text-align: center;
+            padding: 6rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(253,202,1,0.08) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            color: var(--blanco);
+            font-size: clamp(2rem, 4vw, 3rem);
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section p {
+            color: var(--gris);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--negro);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer p {
+            color: var(--gris);
+            font-size: 0.85rem;
+        }
+
+        .footer .logo {
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .timeline-container::before {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                justify-content: flex-start;
+                padding-left: 50px;
+                padding-right: 0;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+
+            .timeline-content::before,
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -20px;
+                right: auto;
+                border-left-color: transparent;
+                border-right-color: var(--gris-claro);
+            }
+
+            section {
+                padding: 4rem 1.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+                max-width: 280px;
+                justify-content: center;
+            }
+        }
+
+        /* ===== SCROLL REVEAL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">NO<span>MANCHES</span></a>
+        <ul class="nav-links">
+            <li><a href="#overview">Resumen</a></li>
+            <li><a href="#concepts">Conceptos</a></li>
+            <li><a href="#timeline">Cronograma</a></li>
+            <li><a href="#deliverables">Entregables</a></li>
+            <li><a href="#structure">Estructura</a></li>
+        </ul>
+        <a href="#cta" class="nav-cta">Iniciar Sprint</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Sprint 2026 · 7-8 Semanas</div>
+            <h1>
+                Proyecto <span class="highlight">No Manches</span><br>
+                Branding & Empaques
+            </h1>
+            <p class="hero-subtitle">
+                Desarrollo completo de identidad visual, manuales de marca, 
+                empaques y mockups para 3 conceptos de productos de mascotas.
+            </p>
+            <div class="hero-buttons">
+                <a href="#timeline" class="btn-primary">
+                    <i class="fas fa-rocket"></i> Ver Cronograma
+                </a>
+                <a href="#deliverables" class="btn-secondary">
+                    <i class="fas fa-box-open"></i> Ver Entregables
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll" onclick="document.getElementById('overview').scrollIntoView({behavior:'smooth'})">
+            Explorar
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- OVERVIEW -->
+    <section class="overview" id="overview">
+        <div class="section-header reveal">
+            <div class="section-label">Visión General</div>
+            <h2 class="section-title">Alcance del Proyecto</h2>
+            <p class="section-desc">
+                Un sprint integral de branding que abarca desde la definición creativa 
+                hasta la entrega de archivos listos para fábrica.
+            </p>
+        </div>
+        <div class="stats-grid">
+            <div class="stat-card reveal">
+                <div class="stat-number">18</div>
+                <div class="stat-label">Variantes de Logo<br>(3 × 6 conceptos)</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">6</div>
+                <div class="stat-label">Manual de Branding<br>Completo</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">12</div>
+                <div class="stat-label">Diseños de Empaque<br>(2 productos × 6 marcas)</div>
+            </div>
+            <div class="stat-card reveal">
+                <div class="stat-number">49</div>
+                <div class="stat-label">Días de Sprint<br>(7 Semanas)</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONCEPTS -->
+    <section class="concepts" id="concepts">
+        <div class="section-header reveal">
+            <div class="section-label">Direcciones Creativas</div>
+            <h2 class="section-title">Los 3 Conceptos a Desarrollar</h2>
+            <p class="section-desc">
+                Tres estilos para la marca principal y tres naming alternativos, 
+                cada uno con su propia personalidad visual.
+            </p>
+        </div>
+        <div class="concepts-grid">
+            <div class="concept-card reveal">
+                <div class="concept-badge">Marca Principal</div>
+                <h3>No Manches — Pop Irreverente</h3>
+                <p>Estilo vibrante, juvenil y atrevido. Isotipo de mancha/estrella con tipografía dinámica. Ideal para público millennial con mascotas.</p>
+                <div class="concept-meta">
+                    <span><i class="fas fa-palette"></i> Naranja + Neón</span>
+                    <span><i class="fas fa-image"></i> 3 logos</span>
+                </div>
+            </div>
+            <div class="concept-card reveal">
+                <div class="concept-badge">Marca Principal</div>
+                <h3>No Manches — Dignidad Urbana</h3>
+                <p>Elegancia metropolitana con actitud. Isotipo de señal tachada, tipografía sobria. Para dueños que valoran el diseño minimalista.</p>
+                <div class="concept-meta">
+                    <span><i class="fas fa-palette"></i> Negro + Dorado</span>
+                    <span><i class="fas fa-image"></i> 3 logos</span>
+                </div>
+            </div>
+            <div class="concept-card reveal">
+                <div class="concept-badge">Marca Principal</div>
+                <h3>No Manches — Mamá Mascota</h3>
+                <p>Cálido, familiar y protector. Isotipo de pata con corazón, tipografía redonda y acogedora. Pensado para familias con mascotas.</p>
+                <div class="concept-meta">
+                    <span><i class="fas fa-palette"></i> Rosa + Crema</span>
+                    <span><i class="fas fa-image"></i> 3 logos</span>
+                </div>
+            </div>
+            
+            
+            
+        </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="timeline" id="timeline">
+        <div class="section-header reveal">
+            <div class="section-label">Planificación</div>
+            <h2 class="section-title">Cronograma del Sprint</h2>
+            <p class="section-desc">
+                8 bloques de trabajo estructurados en 49 días hábiles, 
+                con revisiones y aprobaciones en cada fase crítica.
+            </p>
+        </div>
+        <div class="timeline-container">
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semana 1</span>
+                    <h4>Definición y Briefing Interno</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 2 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">Revisión de direcciones creativas, paleta de colores, público objetivo y brief para 6 conceptos.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 1-2</span>
+                    <h4>Diseño de Logotipos</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 5 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">18 variantes de logo con isotipo, versión horizontal, blanco/negro y sobre fondo de color.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 2-3</span>
+                    <h4>Manual de Branding</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 10 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">6 manuales con filosofía, paleta Pantone/CMYK/RGB/HEX, tipografías y usos correctos/incorrectos.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 3-5</span>
+                    <h4>Diseño de Empaques</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 15 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">12 empaques: bolsas desechos sólidos (rollo + caja) y sistema orina gatos (bandeja + recarga).</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 5-6</span>
+                    <h4>Mockups y Aplicaciones</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 5 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">Empaques 3D, redes sociales, publicidad exterior, punto de venta y merchandising.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 6-7</span>
+                    <h4>Correcciones y Ajustes</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 5 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">Revisión interna, presentación al dueño (2 conceptos) y ajustes finales en empaques y mockups.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semana 7</span>
+                    <h4>Preparación para Fábrica</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 5 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">Dielines con medidas exactas, tipografías en curvas, PDFs alta resolución y especificaciones de materiales.</p>
+                </div>
+            </div>
+            <div class="timeline-item reveal">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <span class="timeline-week">Semanas 7-8</span>
+                    <h4>Entrega Final</h4>
+                    <p class="days"><i class="fas fa-clock"></i> 2 días</p>
+                    <p style="color: var(--gris); font-size: 0.85rem; margin-top: 0.5rem;">Organización de carpetas, subida a Drive/Dropbox, reunión de cierre y documentación de lecciones aprendidas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DELIVERABLES -->
+    <section class="deliverables" id="deliverables">
+        <div class="section-header reveal">
+            <div class="section-label">Entregables</div>
+            <h2 class="section-title">¿Qué se Entrega?</h2>
+            <p class="section-desc">
+                Cada bloque genera entregables concretos, verificables y listos para producción.
+            </p>
+        </div>
+        <div class="deliverables-grid">
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-pen-nib"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Logotipos</h3>
+                    <p>18 variantes completas con isotipo, versión horizontal, monocroma y sobre fondo. Formatos vectoriales y rasterizados.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">.AI</span>
+                        <span class="tag">.EPS</span>
+                        <span class="tag">.PNG</span>
+                        <span class="tag">.JPG</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Manual de Branding</h3>
+                    <p>6 manuales con filosofía, logotipo, paleta de colores, tipografías, elementos gráficos y usos correctos/incorrectos.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">PDF</span>
+                        <span class="tag">Pantone</span>
+                        <span class="tag">CMYK</span>
+                        <span class="tag">RGB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-box"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Empaques</h3>
+                    <p>Dielines estructurales y arte gráfico para bolsas de desechos y sistema de orina de gatos. Listos para imprenta.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">Dieline</span>
+                        <span class="tag">CMYK</span>
+                        <span class="tag">Sangrías</span>
+                        <span class="tag">Corte</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-cube"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Mockups 3D</h3>
+                    <p>Visualizaciones realistas de empaques en estante, en manos, y en contexto de punto de venta.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">.JPG</span>
+                        <span class="tag">.PNG</span>
+                        <span class="tag">.PSD</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-hashtag"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Redes Sociales</h3>
+                    <p>Posts cuadrados (1080×1080px) e historias verticales (1080×1920px) listos para publicar.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">Instagram</span>
+                        <span class="tag">1080px</span>
+                        <span class="tag">.PSD</span>
+                    </div>
+                </div>
+            </div>
+            <div class="deliverable-card reveal">
+                <div class="deliverable-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <div class="deliverable-body">
+                    <h3>Archivos Pre-Fábrica</h3>
+                    <p>PDFs de alta resolución con sangrías, marcas de corte, tipografías en curvas y especificaciones de materiales.</p>
+                    <div class="deliverable-tags">
+                        <span class="tag">PDF</span>
+                        <span class="tag">.AI</span>
+                        <span class="tag">Checklist</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STRUCTURE -->
+    <section class="structure" id="structure">
+        <div class="section-header reveal">
+            <div class="section-label">Organización</div>
+            <h2 class="section-title">Estructura de Carpetas Final</h2>
+            <p class="section-desc">
+                Todo el material organizado en 5 carpetas principales para una entrega profesional y escalable.
+            </p>
+        </div>
+        <div class="structure-tree reveal">
+            <div class="folder">
+                <div class="folder-root"><i class="fas fa-folder"></i> 00_Resumen_Ejecutivo/</div>
+                <div class="folder-leaf"><i class="fas fa-file-pdf"></i> Resumen_Ejecutivo_No_Manches.pdf</div>
+
+                <div class="folder-root"><i class="fas fa-folder"></i> 01_Logotipos/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> No_Manches_Pop_Irreverente/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> No_Manches_Dignidad_Urbana/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> No_Manches_Mama_Mascota/</div>
+                
+
+                <div class="folder-root"><i class="fas fa-folder"></i> 02_Manuales_Branding/</div>
+                <div class="folder-leaf"><i class="fas fa-file-pdf"></i> Manual_No_Manches_Pop.pdf</div>
+                <div class="folder-leaf"><i class="fas fa-file-pdf"></i> Manual_No_Manches_Dignidad.pdf</div>
+                <div class="folder-leaf"><i class="fas fa-file-pdf"></i> Manual_No_Manches_Mama.pdf</div>
+               
+
+                <div class="folder-root"><i class="fas fa-folder"></i> 03_Empaques/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Bolsas_Desechos/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Sistema_Orina_Gatos/</div>
+
+                <div class="folder-root"><i class="fas fa-folder"></i> 04_Mockups/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Empaques_3D/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Redes_Sociales/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Publicidad_PDV/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Merchandising/</div>
+
+                <div class="folder-root"><i class="fas fa-folder"></i> 05_Pre_Fabrica/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> Dielines/</div>
+                <div class="folder-branch"><i class="fas fa-folder-open"></i> PDF_Impresion/</div>
+                <div class="folder-leaf"><i class="fas fa-file-pdf"></i> Especificaciones_Materiales.pdf</div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <a href="#" class="logo">NO<span>MANCHES</span></a>
+        <p>Proyecto de Branding & Empaques · Sprint 2026 · 7-8 Semanas</p>
+        
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll reveal
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealOnScroll = () => {
+            revealElements.forEach(el => {
+                const windowHeight = window.innerHeight;
+                const elementTop = el.getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (elementTop < windowHeight - revealPoint) {
+                    el.classList.add('active');
+                }
+            });
+        };
+
+        window.addEventListener('scroll', revealOnScroll);
+        window.addEventListener('load', revealOnScroll);
+    </script>
+
+</body>
+</html>

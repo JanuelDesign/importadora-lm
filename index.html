@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kicks Online Venezuela - Sprint Día del Padre 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', 'Rubik', sans-serif;
+            background: #131311;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            width: 100vw;
+            min-height: 100vh;
+            padding: 60px 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            page-break-after: always;
+        }
+
+        /* SLIDE 1 - PORTADA */
+        .slide-portada {
+            background: linear-gradient(135deg, #131311 0%, #1a1a18 50%, #131311 100%);
+            align-items: center;
+            text-align: center;
+        }
+
+        .slide-portada::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(253,202,1,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .slide-portada::after {
+            content: '';
+            position: absolute;
+            bottom: -150px;
+            left: -150px;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(253,202,1,0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .logo-area {
+            margin-bottom: 40px;
+        }
+
+        .logo-text {
+            font-family: 'Rubik', sans-serif;
+            font-size: 72px;
+            font-weight: 900;
+            color: #FDCA01;
+            letter-spacing: -2px;
+            text-transform: uppercase;
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-family: 'Rubik', sans-serif;
+            font-size: 28px;
+            font-weight: 500;
+            color: #ffffff;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-top: 8px;
+        }
+
+        .campaign-badge {
+            display: inline-block;
+            background: #FDCA01;
+            color: #131311;
+            padding: 12px 40px;
+            font-family: 'Rubik', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 30px 0;
+            border-radius: 4px;
+        }
+
+        .objetivo-principal {
+            font-size: 32px;
+            font-weight: 600;
+            color: #ffffff;
+            max-width: 900px;
+            line-height: 1.4;
+            margin: 20px 0;
+        }
+
+        .meta-container {
+            display: flex;
+            gap: 60px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        .meta-box {
+            text-align: center;
+        }
+
+        .meta-numero {
+            font-family: 'Rubik', sans-serif;
+            font-size: 64px;
+            font-weight: 900;
+            color: #FDCA01;
+            line-height: 1;
+        }
+
+        .meta-label {
+            font-size: 16px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .fecha-badge {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            border: 2px solid #888888;
+            padding: 10px 30px;
+            font-size: 14px;
+            color: #888888;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* SLIDE HEADERS */
+        .slide-header {
+            margin-bottom: 50px;
+        }
+
+        .slide-number {
+            font-family: 'Rubik', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: #FDCA01;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .slide-title {
+            font-family: 'Rubik', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: #ffffff;
+            line-height: 1.1;
+        }
+
+        .slide-title span {
+            color: #FDCA01;
+        }
+
+        .slide-subtitle {
+            font-size: 20px;
+            color: #888888;
+            margin-top: 12px;
+            font-weight: 400;
+        }
+
+        /* SLIDE 2 - ESTRATEGIAS */
+        .slide-estrategias {
+            background: #131311;
+        }
+
+        .estrategias-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .estrategia-card {
+            background: linear-gradient(180deg, #1a1a18 0%, #131311 100%);
+            border: 1px solid #2a2a28;
+            border-radius: 12px;
+            padding: 40px 30px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .estrategia-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #FDCA01;
+        }
+
+        .estrategia-numero {
+            font-family: 'Rubik', sans-serif;
+            font-size: 48px;
+            font-weight: 900;
+            color: rgba(253,202,1,0.2);
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .estrategia-nombre {
+            font-family: 'Rubik', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #FDCA01;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .estrategia-desc {
+            font-size: 15px;
+            color: #cccccc;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .estrategia-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            border-top: 1px solid #2a2a28;
+            padding-top: 20px;
+        }
+
+        .estrategia-meta-valor {
+            font-family: 'Rubik', sans-serif;
+            font-size: 36px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .estrategia-meta-label {
+            font-size: 14px;
+            color: #888888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .estrategia-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(253,202,1,0.1);
+            color: #FDCA01;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* SLIDE 3 - CRONOGRAMA */
+        .slide-cronograma {
+            background: #131311;
+        }
+
+        .timeline-container {
+            margin-top: 30px;
+        }
+
+        .timeline-header {
+            display: grid;
+            grid-template-columns: 120px 1fr 1fr 1fr 1fr 1fr;
+            gap: 0;
+            margin-bottom: 20px;
+        }
+
+        .timeline-header-cell {
+            padding: 15px;
+            text-align: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .timeline-header-cell:first-child {
+            background: transparent;
+            color: #888888;
+        }
+
+        .timeline-header-cell:not(:first-child) {
+            background: #FDCA01;
+            color: #131311;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 120px 1fr 1fr 1fr 1fr 1fr;
+            gap: 0;
+            margin-bottom: 8px;
+        }
+
+        .timeline-label {
+            padding: 15px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            border-right: 2px solid #FDCA01;
+        }
+
+        .timeline-cell {
+            padding: 15px;
+            text-align: center;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+        }
+
+        .timeline-cell.active {
+            background: rgba(253,202,1,0.15);
+            color: #FDCA01;
+            font-weight: 600;
+        }
+
+        .timeline-cell.flash {
+            background: rgba(253,202,1,0.3);
+            color: #FDCA01;
+            font-weight: 700;
+        }
+
+        .timeline-cell.empty {
+            background: #1a1a18;
+        }
+
+        .semana-label {
+            font-size: 11px;
+            color: #888888;
+            margin-top: 4px;
+        }
+
+        /* SLIDE 4 - BLOQUES */
+        .slide-bloques {
+            background: #131311;
+        }
+
+        .bloques-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-top: 20px;
+        }
+
+        .bloque-card {
+            background: #1a1a18;
+            border-left: 4px solid #FDCA01;
+            border-radius: 0 12px 12px 0;
+            padding: 30px;
+        }
+
+        .bloque-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .bloque-numero {
+            font-family: 'Rubik', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: #FDCA01;
+            line-height: 1;
+        }
+
+        .bloque-titulo {
+            font-family: 'Rubik', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .bloque-tasks {
+            list-style: none;
+        }
+
+        .bloque-tasks li {
+            font-size: 14px;
+            color: #cccccc;
+            padding: 6px 0;
+            padding-left: 20px;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        .bloque-tasks li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #FDCA01;
+            font-weight: 700;
+        }
+
+        /* SLIDE 5 - KPIs */
+        .slide-kpis {
+            background: #131311;
+        }
+
+        .kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .kpi-card {
+            background: linear-gradient(180deg, #1a1a18 0%, #131311 100%);
+            border: 1px solid #2a2a28;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .kpi-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #FDCA01;
+            border-radius: 2px;
+        }
+
+        .kpi-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .kpi-valor {
+            font-family: 'Rubik', sans-serif;
+            font-size: 42px;
+            font-weight: 900;
+            color: #FDCA01;
+            line-height: 1;
+        }
+
+        .kpi-label {
+            font-size: 14px;
+            color: #888888;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .kpi-sub {
+            font-size: 13px;
+            color: #666666;
+            margin-top: 8px;
+        }
+
+        .kpi-section-title {
+            font-family: 'Rubik', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 40px 0 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border-bottom: 2px solid #FDCA01;
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        /* SLIDE 6 - INFLUENCERS */
+        .slide-influencers {
+            background: #131311;
+        }
+
+        .influencers-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+            margin-top: 40px;
+        }
+
+        .influencer-card {
+            background: linear-gradient(180deg, #1a1a18 0%, #131311 100%);
+            border: 1px solid #2a2a28;
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .influencer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: #FDCA01;
+        }
+
+        .influencer-avatar {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #FDCA01 0%, #d4a800 100%);
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Rubik', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: #131311;
+        }
+
+        .influencer-nombre {
+            font-family: 'Rubik', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 8px;
+        }
+
+        .influencer-role {
+            font-size: 14px;
+            color: #FDCA01;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .influencer-details {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .influencer-details li {
+            font-size: 14px;
+            color: #cccccc;
+            padding: 5px 0;
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .influencer-details li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #FDCA01;
+            font-weight: 700;
+        }
+
+        /* SLIDE 7 - WHATSAPP FLOW */
+        .slide-whatsapp {
+            background: #131311;
+        }
+
+        .flow-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+            max-width: 800px;
+        }
+
+        .flow-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            background: #1a1a18;
+            border-radius: 12px;
+            padding: 25px 30px;
+            border-left: 4px solid #FDCA01;
+        }
+
+        .flow-step-num {
+            font-family: 'Rubik', sans-serif;
+            font-size: 28px;
+            font-weight: 900;
+            color: #FDCA01;
+            min-width: 50px;
+        }
+
+        .flow-step-content h4 {
+            font-family: 'Rubik', sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .flow-step-content p {
+            font-size: 15px;
+            color: #888888;
+            line-height: 1.5;
+        }
+
+        .flow-step-content .code {
+            display: inline-block;
+            background: rgba(253,202,1,0.15);
+            color: #FDCA01;
+            padding: 2px 10px;
+            border-radius: 4px;
+            font-family: 'Rubik', sans-serif;
+            font-weight: 600;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        /* SLIDE 8 - CIERRE */
+        .slide-cierre {
+            background: linear-gradient(135deg, #131311 0%, #1a1a18 50%, #131311 100%);
+            align-items: center;
+            text-align: center;
+        }
+
+        .cierre-title {
+            font-family: 'Rubik', sans-serif;
+            font-size: 56px;
+            font-weight: 900;
+            color: #FDCA01;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+        }
+
+        .cierre-subtitle {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .next-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .next-step {
+            background: rgba(253,202,1,0.1);
+            border: 1px solid rgba(253,202,1,0.3);
+            border-radius: 12px;
+            padding: 30px;
+        }
+
+        .next-step-num {
+            font-family: 'Rubik', sans-serif;
+            font-size: 36px;
+            font-weight: 900;
+            color: #FDCA01;
+        }
+
+        .next-step-text {
+            font-size: 16px;
+            color: #cccccc;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        .footer-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #FDCA01 0%, #d4a800 50%, #FDCA01 100%);
+        }
+
+        /* PRINT STYLES */
+        @media print {
+            .slide {
+                page-break-after: always;
+                min-height: 100vh;
+                padding: 40px 60px;
+            }
+            body {
+                background: #131311;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* SCROLLBAR */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #131311;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FDCA01;
+            border-radius: 4px;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+
+    <!-- SLIDE 1: PORTADA -->
+    <div class="slide slide-portada">
+        <div class="logo-area">
+            <div class="logo-text">Kicks</div>
+            <div class="logo-sub">Online Venezuela</div>
+        </div>
+
+        <div class="campaign-badge">Sprint Día del Padre 2026</div>
+
+        <h1 class="objetivo-principal">
+            Aumentar ventas de <span style="color:#FDCA01;">$6,000 USD</span> a <span style="color:#FDCA01;">$20,000 USD</span><br>
+            mediante campaña multicanal articulada
+        </h1>
+
+        <div class="meta-container">
+            <div class="meta-box">
+                <div class="meta-numero">$20K</div>
+                <div class="meta-label">Meta de Ventas</div>
+            </div>
+            <div class="meta-box">
+                <div class="meta-numero">3</div>
+                <div class="meta-label">Estrategias</div>
+            </div>
+            <div class="meta-box">
+                <div class="meta-numero">3</div>
+                <div class="meta-label">Microinfluencers</div>
+            </div>
+            <div class="meta-box">
+                <div class="meta-numero">10</div>
+                <div class="meta-label">Bloques de Trabajo</div>
+            </div>
+        </div>
+
+        <div class="fecha-badge">11 de Mayo — 15 de Junio, 2026</div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 2: ESTRATEGIAS -->
+    <div class="slide slide-estrategias">
+        <div class="slide-header">
+            <div class="slide-number">01 / Estrategia</div>
+            <h2 class="slide-title">Tres Estrategias <span>Clave</span></h2>
+            <p class="slide-subtitle">Cada estrategia apunta a un segmento diferente con tácticas específicas</p>
+        </div>
+
+        <div class="estrategias-grid">
+            <div class="estrategia-card">
+                <div class="estrategia-numero">01</div>
+                <div class="estrategia-nombre">Regalo con Estilo</div>
+                <div class="estrategia-desc">
+                    Enfoque en mujeres 25-55 años que compran para papá + hombres de alto poder adquisitivo (auto-regalo). Meta Ads segmentada, 3 microinfluencers y landing page emocional.
+                </div>
+                <div class="estrategia-meta">
+                    <span class="estrategia-meta-valor">$7,000</span>
+                    <span class="estrategia-meta-label">USD Objetivo</span>
+                </div>
+                <div class="estrategia-tags">
+                    <span class="tag">Meta Ads</span>
+                    <span class="tag">Influencers</span>
+                    <span class="tag">Landing Page</span>
+                </div>
+            </div>
+
+            <div class="estrategia-card">
+                <div class="estrategia-numero">02</div>
+                <div class="estrategia-nombre">Estilo Generacional</div>
+                <div class="estrategia-desc">
+                    Convenios corporativos B2B: trabajadores presentando carnet obtienen 10% de descuento en zapatos y franelas. Código único por empresa o verificación manual vía WhatsApp.
+                </div>
+                <div class="estrategia-meta">
+                    <span class="estrategia-meta-valor">$6,000</span>
+                    <span class="estrategia-meta-label">USD Objetivo</span>
+                </div>
+                <div class="estrategia-tags">
+                    <span class="tag">B2B</span>
+                    <span class="tag">Convenios</span>
+                    <span class="tag">WhatsApp</span>
+                </div>
+            </div>
+
+            <div class="estrategia-card">
+                <div class="estrategia-numero">03</div>
+                <div class="estrategia-nombre">Pisa Fuerte 24/7</div>
+                <div class="estrategia-desc">
+                    Automatización WhatsApp con flujo "PAPI", recuperación de carritos con PAPÁ10, ofertas flash (FLASH12, ULTIMO15) y remarketing automatizado vía broadcast.
+                </div>
+                <div class="estrategia-meta">
+                    <span class="estrategia-meta-valor">$7,000</span>
+                    <span class="estrategia-meta-label">USD Objetivo</span>
+                </div>
+                <div class="estrategia-tags">
+                    <span class="tag">ManyChat</span>
+                    <span class="tag">Ofertas Flash</span>
+                    <span class="tag">Remarketing</span>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 3: CRONOGRAMA -->
+    <div class="slide slide-cronograma">
+        <div class="slide-header">
+            <div class="slide-number">02 / Timeline</div>
+            <h2 class="slide-title">Cronograma de <span>Ejecución</span></h2>
+            <p class="slide-subtitle">5 semanas de ejecución intensiva del 11 de mayo al 15 de junio</p>
+        </div>
+
+        <div class="timeline-container">
+            <div class="timeline-header">
+                <div class="timeline-header-cell">Bloque</div>
+                <div class="timeline-header-cell">Semana 1<br><span class="semana-label">11-17 Mayo</span></div>
+                <div class="timeline-header-cell">Semana 2<br><span class="semana-label">18-24 Mayo</span></div>
+                <div class="timeline-header-cell">Semana 3<br><span class="semana-label">25-31 Mayo</span></div>
+                <div class="timeline-header-cell">Semana 4<br><span class="semana-label">1-7 Junio</span></div>
+                <div class="timeline-header-cell">Semana 5<br><span class="semana-label">8-15 Junio</span></div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Setup Técnico</div>
+                <div class="timeline-cell active">Bloque 1</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Landing Pages</div>
+                <div class="timeline-cell active">Bloque 2</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Meta Ads</div>
+                <div class="timeline-cell active">Bloque 3<br>Lanzamiento</div>
+                <div class="timeline-cell active">Optimización</div>
+                <div class="timeline-cell active">Escalamiento</div>
+                <div class="timeline-cell active">Remarketing</div>
+                <div class="timeline-cell active">Cierre</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Influencers</div>
+                <div class="timeline-cell active">Contacto + Brief</div>
+                <div class="timeline-cell active">Publicaciones</div>
+                <div class="timeline-cell active">Seguimiento</div>
+                <div class="timeline-cell active">Seguimiento</div>
+                <div class="timeline-cell active">Cierre</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Convenios B2B</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell active">Contactos</div>
+                <div class="timeline-cell active">Cierre 10+</div>
+                <div class="timeline-cell active">Activación</div>
+                <div class="timeline-cell active">Escalamiento</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">WhatsApp Flow</div>
+                <div class="timeline-cell active">Bloque 6</div>
+                <div class="timeline-cell active">Corrección 1</div>
+                <div class="timeline-cell active">Optimización</div>
+                <div class="timeline-cell active">Broadcasts</div>
+                <div class="timeline-cell active">Postventa</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Ofertas Flash</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell empty">—</div>
+                <div class="timeline-cell flash">FLASH12<br>31 Mayo</div>
+                <div class="timeline-cell flash">FLASH12<br>7 Junio</div>
+                <div class="timeline-cell flash">ULTIMO15<br>14 Junio</div>
+            </div>
+
+            <div class="timeline-row">
+                <div class="timeline-label">Dashboard</div>
+                <div class="timeline-cell active">Bloque 8</div>
+                <div class="timeline-cell active">Monitoreo</div>
+                <div class="timeline-cell active">Monitoreo</div>
+                <div class="timeline-cell active">Monitoreo</div>
+                <div class="timeline-cell active">Reporte Final</div>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 4: BLOQUES 1-5 -->
+    <div class="slide slide-bloques">
+        <div class="slide-header">
+            <div class="slide-number">03 / Bloques</div>
+            <h2 class="slide-title">Bloques de <span>Trabajo</span> 1-5</h2>
+            <p class="slide-subtitle">Setup técnico, contenido web, ads, influencers y convenios corporativos</p>
+        </div>
+
+        <div class="bloques-grid">
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">01</div>
+                    <div class="bloque-titulo">Setup Técnico y Automatización</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Conectar WhatsApp Business API con ManyChat/WATI</li>
+                    <li>Configurar flujo "PAPA" con botones interactivos (3 estilos)</li>
+                    <li>Webhook WooCommerce → ManyChat para abandono de carrito</li>
+                    <li>Códigos de descuento: PAPÁ10, GRACIAS15, FLASH12, ULTIMO15</li>
+                    <li>Código único por empresa para convenio corporativo</li>
+                    <li>Crear video de tallas (30 segundos)</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">02</div>
+                    <div class="bloque-titulo">Landing Pages y Contenido Web</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Landing page "Día del Padre" con email capture y contador</li>
+                    <li>Landing page "Convenios Corporativos" (10% descuento por carnet)</li>
+                    <li>Formulario para empresas interesadas en convenio</li>
+                    <li>Historias destacadas "Guía de regalos para papá"</li>
+                    <li>Colecciones WooCommerce: clásico, sport, aventurero</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">03</div>
+                    <div class="bloque-titulo">Meta Ads – Segmentación</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Audiencia mujeres 25-55 años (intereses moda/regalos)</li>
+                    <li>Audiencia hombres 25-55 años (auto-regalo)</li>
+                    <li>Audiencia remarketing (visitantes web)</li>
+                    <li>Creativo 1: "El Mejor Regalo" (video 30s)</li>
+                    <li>Creativo 2: "24/7 para Papá" (imagen impactante)</li>
+                    <li>Creativo 3: "Papá Original" (video 15-20s)</li>
+                    <li>Lanzar campañas de prospección 11 de mayo</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">04</div>
+                    <div class="bloque-titulo">Microinfluencers (3)</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Luis Padrón (deportista, target masculino)</li>
+                    <li>Microinfluencer Caracas (estilo de vida/urbano)</li>
+                    <li>Mujer microinfluencer (target femenino, esposas/hijas)</li>
+                    <li>Período: 11 mayo – 15 junio</li>
+                    <li>Entregables: reel, post y stories por influencer</li>
+                    <li>Seguimiento diario a publicaciones</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">05</div>
+                    <div class="bloque-titulo">Convenios Corporativos B2B</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Lista de 30 empresas objetivo en Venezuela</li>
+                    <li>Contactar gerentes RRHH / bienestar laboral</li>
+                    <li>Beneficio: 10% descuento presentando carnet</li>
+                    <li>Landing exclusiva o código único por empresa</li>
+                    <li>Cerrar mínimo 10 convenios</li>
+                    <li>Mecánica: envío de foto de carnet por WhatsApp</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 5: BLOQUES 6-10 -->
+    <div class="slide slide-bloques">
+        <div class="slide-header">
+            <div class="slide-number">04 / Bloques</div>
+            <h2 class="slide-title">Bloques de <span>Trabajo</span> 6-10</h2>
+            <p class="slide-subtitle">Automatización WhatsApp, ofertas flash, dashboard, correcciones y reporting</p>
+        </div>
+
+        <div class="bloques-grid">
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">06</div>
+                    <div class="bloque-titulo">Automatización WhatsApp</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Paso 1: Bienvenida + 3 estilos (clásico, sport, aventurero)</li>
+                    <li>Paso 2: Mostrar 3 productos según estilo</li>
+                    <li>Paso 3: Respuesta talla (video) y envíos</li>
+                    <li>Paso 4: Abandono de carrito (2h, código PAPÁ10)</li>
+                    <li>Paso 5: Convenio corporativo (foto de carnet)</li>
+                    <li>Paso 6: Confirmación compra GRACIAS15 + encuesta</li>
+                    <li>Paso 7: Postventa 7 días + encuesta estrellas</li>
+                    <li>Paso 8: Ofertas flash vía broadcast</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">07</div>
+                    <div class="bloque-titulo">Ofertas Flash y Urgencia</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Oferta flash 15% – Sábado 31 de mayo (FLASH12)</li>
+                    <li>Oferta flash 10% – Sábado 7 de junio (FLASH12)</li>
+                    <li>Oferta flash 7% – Sábado 14 de junio (ULTIMO15)</li>
+                    <li>Broadcast WhatsApp para cada oferta</li>
+                    <li>Contador regresivo en landing pages</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">08</div>
+                    <div class="bloque-titulo">Dashboard y Métricas</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>WooCommerce Analytics: ventas diarias ($667 USD objetivo)</li>
+                    <li>ManyChat Analytics: 50 leads/día, recuperación ≥20%</li>
+                    <li>Meta Ads Manager: CTR ≥2%, CPC ≤$0.50, ROAS ≥5x</li>
+                    <li>CRM seguimiento convenios corporativos</li>
+                    <li>Dashboard visual en Google Sheets</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">09</div>
+                    <div class="bloque-titulo">Correcciones 1, 2 y 3</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Corrección 1: Probar flujo WhatsApp (paso corporativo con foto)</li>
+                    <li>Corrección 2: Validar segmentaciones Meta Ads con A/B testing (48h)</li>
+                    <li>Corrección 3: Ajustar brief de influencers según primeras publicaciones</li>
+                </ul>
+            </div>
+
+            <div class="bloque-card">
+                <div class="bloque-header">
+                    <div class="bloque-numero">10</div>
+                    <div class="bloque-titulo">Reuniones y Reporting</div>
+                </div>
+                <ul class="bloque-tasks">
+                    <li>Reunión de lanzamiento: 11 de mayo</li>
+                    <li>Reuniones semanales de métricas: lunes 10 AM</li>
+                    <li>Reporte final: 16 de junio</li>
+                    <li>Revisiones diarias de funnel y conversiones</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 6: INFLUENCERS -->
+    <div class="slide slide-influencers">
+        <div class="slide-header">
+            <div class="slide-number">05 / Influencers</div>
+            <h2 class="slide-title">Alianzas con <span>Microinfluencers</span></h2>
+            <p class="slide-subtitle">3 perfiles estratégicos para maximizar alcance y conversión</p>
+        </div>
+
+        <div class="influencers-grid">
+            <div class="influencer-card">
+                <div class="influencer-avatar">LP</div>
+                <div class="influencer-nombre">Luis Padrón</div>
+                <div class="influencer-role">Deportista / Fitness</div>
+                <ul class="influencer-details">
+                    <li>Target masculino 25-45 años</li>
+                    <li>Enfoque: auto-regalo, estilo activo</li>
+                    <li>Entregables: reel + post + stories</li>
+                    <li>Período: 11 mayo – 15 junio</li>
+                    <li>Pauta: producto + pago o solo producto</li>
+                </ul>
+            </div>
+
+            <div class="influencer-card">
+                <div class="influencer-avatar">CC</div>
+                <div class="influencer-nombre">Micro Caracas</div>
+                <div class="influencer-role">Estilo de Vida / Urbano</div>
+                <ul class="influencer-details">
+                    <li>Target mixto 20-40 años</li>
+                    <li>Enfoque: estilo urbano, tendencia</li>
+                    <li>Entregables: reel + post + stories</li>
+                    <li>Período: 11 mayo – 15 junio</li>
+                    <li>Pauta: producto + pago o solo producto</li>
+                </ul>
+            </div>
+
+            <div class="influencer-card">
+                <div class="influencer-avatar">MF</div>
+                <div class="influencer-nombre">Mujer Influencer</div>
+                <div class="influencer-role">Lifestyle / Familia</div>
+                <ul class="influencer-details">
+                    <li>Target femenino 25-55 años</li>
+                    <li>Enfoque: "el mejor regalo para papá"</li>
+                    <li>Entregables: reel + post + stories</li>
+                    <li>Período: 11 mayo – 15 junio</li>
+                    <li>Pauta: producto + pago o solo producto</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 7: WHATSAPP FLOW -->
+    <div class="slide slide-whatsapp">
+        <div class="slide-header">
+            <div class="slide-number">06 / Automatización</div>
+            <h2 class="slide-title">Flujo <span>WhatsApp</span> "PAPA"</h2>
+            <p class="slide-subtitle">8 pasos automatizados para conversión, retención y postventa</p>
+        </div>
+
+        <div class="flow-container">
+            <div class="flow-step">
+                <div class="flow-step-num">01</div>
+                <div class="flow-step-content">
+                    <h4>Bienvenida + Selección de Estilo</h4>
+                    <p>Botones interactivos: Clásico, Sport, Aventurero. El usuario elige su perfil.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">02</div>
+                <div class="flow-step-content">
+                    <h4>Mostrar 3 Productos Según Estilo</h4>
+                    <p>Catálogo filtrado automáticamente según la selección del paso anterior.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">03</div>
+                <div class="flow-step-content">
+                    <h4>Guía de Tallas y Envíos</h4>
+                    <p>Video de 30 segundos explicando tallas + información de envíos y tiempos.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">04</div>
+                <div class="flow-step-content">
+                    <h4>Recuperación de Carrito Abandonado</h4>
+                    <p>2 horas después con código <span class="code">PAPÁ10</span> (10% de descuento).</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">05</div>
+                <div class="flow-step-content">
+                    <h4>Convenio Corporativo</h4>
+                    <p>Usuario escribe "EMPRESA" → envía foto de carnet → recibe 10% descuento en zapatos y franelas.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">06</div>
+                <div class="flow-step-content">
+                    <h4>Confirmación de Compra + Encuesta</h4>
+                    <p>Código <span class="code">GRACIAS15</span> para próxima compra + encuesta de satisfacción.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">07</div>
+                <div class="flow-step-content">
+                    <h4>Postventa (7 días después)</h4>
+                    <p>Encuesta de estrellas + solicitud de review + oferta cruzada.</p>
+                </div>
+            </div>
+
+            <div class="flow-step">
+                <div class="flow-step-num">08</div>
+                <div class="flow-step-content">
+                    <h4>Ofertas Flash vía Broadcast</h4>
+                    <p>Campañas programadas: <span class="code">FLASH12</span> y <span class="code">ULTIMO15</span> con urgencia.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 8: KPIs -->
+    <div class="slide slide-kpis">
+        <div class="slide-header">
+            <div class="slide-number">07 / Métricas</div>
+            <h2 class="slide-title">Dashboard de <span>KPIs</span></h2>
+            <p class="slide-subtitle">Métricas clave para monitorear el éxito del sprint</p>
+        </div>
+
+        <div class="kpi-section-title">Ventas y Conversión</div>
+        <div class="kpis-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">💰</div>
+                <div class="kpi-valor">$20K</div>
+                <div class="kpi-label">Meta de Ventas</div>
+                <div class="kpi-sub">Desde $6,000 base</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">📊</div>
+                <div class="kpi-valor">$667</div>
+                <div class="kpi-label">Ventas Diarias</div>
+                <div class="kpi-sub">Promedio objetivo</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🔄</div>
+                <div class="kpi-valor">≥20%</div>
+                <div class="kpi-label">Recuperación Carritos</div>
+                <div class="kpi-sub">Vía WhatsApp</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">🏢</div>
+                <div class="kpi-valor">10+</div>
+                <div class="kpi-label">Convenios Cerrados</div>
+                <div class="kpi-sub">De 30 empresas objetivo</div>
+            </div>
+        </div>
+
+        <div class="kpi-section-title">Marketing y Tráfico</div>
+        <div class="kpis-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon">👆</div>
+                <div class="kpi-valor">≥2%</div>
+                <div class="kpi-label">CTR Meta Ads</div>
+                <div class="kpi-sub">Click-through rate</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">💵</div>
+                <div class="kpi-valor">≤$0.50</div>
+                <div class="kpi-label">CPC Meta Ads</div>
+                <div class="kpi-sub">Costo por clic</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">📈</div>
+                <div class="kpi-valor">≥5x</div>
+                <div class="kpi-label">ROAS</div>
+                <div class="kpi-sub">Return on ad spend</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-icon">💬</div>
+                <div class="kpi-valor">50</div>
+                <div class="kpi-label">Leads/Día WhatsApp</div>
+                <div class="kpi-sub">Meta ManyChat</div>
+            </div>
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+    <!-- SLIDE 9: CIERRE -->
+    <div class="slide slide-cierre">
+        <div class="cierre-title">¡Pisa Fuerte!</div>
+        <div class="cierre-subtitle">De $6,000 a $20,000 USD en 5 semanas</div>
+
+        <div class="next-steps">
+            <div class="next-step">
+                <div class="next-step-num">01</div>
+                <div class="next-step-text">Reunión de Lanzamiento<br><strong>11 de Mayo</strong></div>
+            </div>
+            <div class="next-step">
+                <div class="next-step-num">02</div>
+                <div class="next-step-text">Reuniones Semanales<br><strong>Lunes 10 AM</strong></div>
+            </div>
+            <div class="next-step">
+                <div class="next-step-num">03</div>
+                <div class="next-step-text">Reporte Final<br><strong>16 de Junio</strong></div>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px; font-size: 18px; color: #888888; letter-spacing: 2px; text-transform: uppercase;">
+            Kicks Online Venezuela · Sprint Día del Padre 2026
+        </div>
+        <div class="footer-bar"></div>
+    </div>
+
+</body>
+</html>
